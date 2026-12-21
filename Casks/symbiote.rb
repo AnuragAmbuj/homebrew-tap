@@ -2,8 +2,8 @@ cask "symbiote" do
   arch arm: "aarch64-apple-darwin", intel: "x86_64-apple-darwin"
 
   version "0.3.0"
-  sha256 arm:   "b7337b8a0549588d76f6b786b742796418c00dd2685cba32e23f403f2bed92fd",
-         intel: "9dd3d30a722df5cacee8b50ff14434afa37e1eed9d1a9e1faf7e7148cd2de211"
+  sha256 arm:   "cd7c0a2c3f904982b11787fdf8fc24684c5cd98f25f521bdeb1102676fc67867",
+         intel: "63896ad5d2b63858ba1ee159642bc20350887767f84fed85091df319416ab9fe"
 
   url "https://github.com/AnuragAmbuj/Symbiote/releases/download/v#{version}/symbiote-#{version}-macos-#{arch}.zip"
   name "Symbiote"
@@ -25,4 +25,9 @@ cask "symbiote" do
     "~/.config/symbiote",
     "~/.symbiote",
   ]
+
+  caveats <<~EOS
+    Symbiote is ad-hoc signed but not yet notarized with an Apple Developer ID.
+    On first launch, macOS may prompt you to allow it in System Settings → Privacy & Security → Open Anyway.
+  EOS
 end
