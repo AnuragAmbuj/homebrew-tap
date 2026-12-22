@@ -15,7 +15,7 @@ cask "symbiote" do
     strategy :github_latest
   end
 
-  depends_on macos: :ventura
+  depends_on macos: :big_sur
 
   app "Symbiote.app"
   binary "#{appdir}/Symbiote.app/Contents/MacOS/sym"
