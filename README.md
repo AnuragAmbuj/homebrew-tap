@@ -27,7 +27,12 @@ Uninstall:
 brew uninstall --cask kubespark
 ```
 
-> **Note:** Public macOS bundles are ad-hoc signed and not notarized, so macOS Gatekeeper may show a standard unidentified-developer warning on first launch.
+> **Note:** Public macOS bundles are ad-hoc signed and **not notarized by Apple**, so macOS Gatekeeper may block the first launch. Approve it once under **System Settings → Privacy & Security → Open Anyway**, or clear the quarantine flag from Terminal:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/KubeSpark.app
+open /Applications/KubeSpark.app
+```
 
 ### Linux (`kubespark`)
 

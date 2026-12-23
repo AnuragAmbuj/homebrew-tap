@@ -15,15 +15,16 @@ cask "kubespark" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "KubeSpark.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/KubeSpark.app"],
-                   sudo: false
-  end
+  caveats <<~EOS
+    KubeSpark is ad-hoc signed and not notarized by Apple.
+    On first launch, approve it in System Settings -> Privacy & Security -> Open Anyway,
+    or clear the quarantine flag:
+      xattr -dr com.apple.quarantine /Applications/KubeSpark.app
+  EOS
 
   zap trash: [
     "~/Library/Application Support/kubespark",
