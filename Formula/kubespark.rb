@@ -1,16 +1,16 @@
 class Kubespark < Formula
   desc "Native Kubernetes desktop client with incident DVR and FinOps"
   homepage "https://anuragambuj.github.io/kubespark/"
-  version "0.1.2-alpha.1"
+  version "0.1.3-alpha.1"
   license "MIT"
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/AnuragAmbuj/kubespark/releases/download/v#{version}/KubeSpark-#{version}-linux-arm64.tar.gz"
-      sha256 "2f731a5df3afd03f0c6fa620ce0078c86f527b4165fd16fba04fc9ccb0ed6995"
+      sha256 "48c2d4fcb5e87e7d4349c006ff3fdfddfb049c39a78ec5c1d78bb956ea82c9e9"
     else
       url "https://github.com/AnuragAmbuj/kubespark/releases/download/v#{version}/KubeSpark-#{version}-linux-x86_64.tar.gz"
-      sha256 "14225effa5b3b961ff6172bad3d532c7c8385b23eaf98bd2dbcbef9cdffb2a21"
+      sha256 "80679442875c0e4c44cbfe75d5a5054dbd5493ed2baa21e085de4fbb3f3ef6db"
     end
   end
 
